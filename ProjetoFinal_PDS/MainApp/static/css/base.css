@@ -1,15 +1,23 @@
+@import url('https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap');
+
 #cabecalho {
+    position: sticky;
+    z-index: 100;
+    top: 0;
+
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0px 50px 0px 50px;
-    background-color: #3f424b;
+    background-color: #1e2026;
     color: white;
     gap: 20px;
 }   
 
 .titulo_pagina{
-    font-family: 'stalinist one';
+    font-family: "Saira Condensed", sans-serif; 
+    font-size: 32px;
+    font-weight: 300;
 }
 
 .link {
@@ -24,21 +32,33 @@
 }
 
 .link:hover {
-    border-color: rgb(130, 130, 184);
+    border-color: #f770e2;
     background: linear-gradient(to bottom, #43b8dc, #ff1adc);
 }
 
+.link:active {
+    border-color: #ffffff;
+}
+
 .corpo {
-    background-color: #1e2026;
     margin: 0;
-    min-height: 100vh;
 }
 
 main {
     color: white;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
 }
 
 .nav_links {
+    font-family: "Saira Condensed", sans-serif; 
+    font-size: 32px;
+    font-weight: 300;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
