@@ -29,7 +29,7 @@
             <form class="forms" method="post" enctype="multipart/form-data">  
                 {% csrf_token %}  
                 <h2 class="titulo">Escolha sua música</h2>
-                <input id="file_input" type="file" accept=".mp3,.wav, .ogg" name="arquivo">
+                <input id="file_input" type="file" accept=".mp3,.wav,.ogg" name="arquivo">
                 <button type="submit" id="botao_iniciar">Iniciar</button>
             </form>
             
@@ -41,19 +41,27 @@
             </div>
         </section>
 
-        <!--
-            
         <section class="section_wavesignal">
-            <div id="grafic_wave">
+            <div id="grafic_wave" style="flex-direction: column; height: auto; padding: 30px; gap: 20px;">
                 {% if messages %}
-                {% for message in messages %}
-                <p class="texto_mensagem"> <i> {{ message }} </i> </p>  
-                {% endfor %}
-                {% else %}
-                <img src="{% url 'img' %}" alt="">
+                    {% for message in messages %}
+                        <p class="texto_mensagem"> <i> {{ message }} </i> </p>  
+                    {% endfor %}
+                {% endif %}
+
+                {% if processado %}
+                    <h3 class="subtitulo">Sinal Original</h3>
+                    <img src="{% url 'img_original' %}?v={{ ts }}" alt="Gráfico Original">
+
+                    <h3 class="subtitulo">Faixa Harmônica</h3>
+                    <audio controls src="{% url 'audio_harmonico' %}?v={{ ts }}"></audio>
+                    <img src="{% url 'img_harmonico' %}?v={{ ts }}" alt="Gráfico Harmônico">
+
+                    <h3 class="subtitulo">Faixa Percussiva</h3>
+                    <audio controls src="{% url 'audio_percussao' %}?v={{ ts }}"></audio>
+                    <img src="{% url 'img_percussao' %}?v={{ ts }}" alt="Gráfico Percussivo">
                 {% endif %}
             </div>
         </section>
-        -->
     </main>
-    {% endblock %}
+{% endblock %}

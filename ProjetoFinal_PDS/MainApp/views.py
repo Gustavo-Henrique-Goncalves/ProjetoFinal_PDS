@@ -1,42 +1,64 @@
+import time
 from django.shortcuts import render
-from django.http import HttpRequest , HttpResponse
+from django.http import HttpRequest, HttpResponse
 from django.contrib import messages
 from . import grafico
 
-# Create your views here.
-def home(request : HttpRequest):
 
-    # recebendo o arquivo pelo navegador e pegando os dados do arquivo para obter um grafico a partir delas
+def home(request: HttpRequest):
+    processado = False
+
     if request.method == "POST":
         arquivo = request.FILES.get("arquivo")
+
         if arquivo is not None:
             nome = arquivo.name.lower()
 
-            if nome.endswith(".mp3") or nome.endswith(".wav"):
-                print(arquivo.name)
-                grafico.make_grafic(arquivo)
-            else :
-                messages.error(request, "Erro, Tipo do arquivo inválido")
-
+            if nome.endswith(".wav") or nome.endswith(".ogg") or nome.endswith(".mp3"):
+                try:
+                    grafico.processar_audio(arquivo)
+                    processado = True
+                except Exception as erro:
+                    messages.error(request, f"Erro ao processar o áudio: {erro}")
+            else:
+                messages.error(request, "Erro: Tipo de arquivo inválido")
         else:
-            messages.error(request, "Erro, nenhum arquivo selecionado")
+            messages.error(request, "Erro: Nenhum arquivo selecionado")
 
-    return render(request, "home.html")
+    return render(request, "home.html", {
+        "processado": processado,
+        "ts": int(time.time())
+    })
+
 
 def sobre(request):
     return render(request, "sobre.html")
 
 
-def get_image(request):
-    img_path = "grafico.png"
-
+def servir_arquivo(caminho, tipo_conteudo):
     try:
-        with open(img_path, "rb") as f:
-            image = f.read()
-    except:
-        return HttpResponse("")
+        with open(caminho, "rb") as f:
+            dados = f.read()
+        return HttpResponse(dados, content_type=tipo_conteudo)
+    except FileNotFoundError:
+        return HttpResponse("", status=404)
 
-    response = HttpResponse(image, content_type="image.png")
 
-    
-    return response
+def img_original(request):
+    return servir_arquivo("grafico_original.png", "image/png")
+
+
+def img_harmonico(request):
+    return servir_arquivo("grafico_harmonico.png", "image/png")
+
+
+def img_percussao(request):
+    return servir_arquivo("grafico_percussao.png", "image/png")
+
+
+def audio_harmonico(request):
+    return servir_arquivo("harmonico.wav", "audio/wav")
+
+
+def audio_percussao(request):
+    return servir_arquivo("percussao.wav", "audio/wav")
