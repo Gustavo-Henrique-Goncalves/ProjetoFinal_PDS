@@ -1,4 +1,69 @@
 {% extends "base.html" %}
+{% load static %}
+
+{% block styles %}
+    <link rel="stylesheet" href="{% static 'css/sobre.css' %}">
+{% endblock %}
 
 {% block conteudo %}
+<main>
+    <section class="section_Introduction">
+        <h1 class="titulo"> Integrantes </h1>
+        <div style="display: flex; flex-direction: row; margin-left: 50px; margin-right: 50px; gap: 20px;">
+            <div class="card"> 
+                <img src="{% static 'imgs/perfil_imgs/Gustavo1.jpg' %}" alt=""> 
+                <div style="display: flex; flex-direction: column;">
+                    <h2 class="subtitulo">Gustavo Henrique Gonçalves</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum aspernatur facere et quia beatae accusamus accusantium, laboriosam, 
+                        doloremque quaerat inventore voluptate nemo earum. Quisquam laboriosam, aut ratione autem labore blanditiis.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div style="display: flex; flex-direction: column;">
+                    <h2 class="subtitulo">Gustavo Ferreira da Fonseca</h2>
+                    <p>
+                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum aspernatur facere et quia beatae accusamus accusantium, laboriosam, 
+                        doloremque quaerat inventore voluptate nemo earum. Quisquam laboriosam, aut ratione autem labore blanditiis.
+                    </p>
+                </div>
+                <img src="{% static 'imgs/perfil_imgs/Gustavo1.jpg' %}" alt="">
+            </div>
+        </div>
+    </section>
+
+
+    <!--
+        <section class="section_wavesignal">
+            <div class="faixa">
+                <div style="gap: 8px" class="animation_wavesignal">
+                    <img class="big_logo_2" src="{% static 'imgs/Logo_big.png' %}" alt="">
+                    <img class="big_logo" src="{% static 'imgs/Logo_big.png' %}" alt="">    
+                </div>
+            </div>
+        </section>
+    -->
+
+
+    <section class="section_Objective">
+
+        <div class="blur"></div>
+
+        <div class="text_objective">
+            <h2 class="titulo">Objetivos</h2>
+            <p>
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt reiciendis ut unde eaque, 
+                expedita maiores similique tempore amet nostrum? Et sunt aperiam reprehenderit placeat minus natus illum molestias cumque molestiae.
+            </p>
+        </div>
+
+    </section>
+
+    <footer>
+        <p> Projeto final de PDS <br> 2026.</p>
+    </footer>
+
+</main>
 {% endblock %}

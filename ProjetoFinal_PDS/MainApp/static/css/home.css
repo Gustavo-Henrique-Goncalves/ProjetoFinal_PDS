@@ -75,6 +75,7 @@
 
 .faixa {
     overflow: hidden;
+    margin-bottom: 20px;
 }
 
 .animation_wavesignal {
@@ -103,17 +104,31 @@
 
 
 #botao_iniciar {
+    border: solid 2px;
+    border-radius: 50px;
+    transition: border-color 0.3s ease;
+
     padding: 15px 50px 15px 50px;
-    border-radius: 30px;
     background: linear-gradient(to bottom, #43b8dc, #ff1adc);
     color: white;
-    border: solid 0px transparent;
     margin-bottom: 20px;
-    width: 10%;
+    min-width: 180px;
+    white-space: nowrap;
+
+    text-align: center;
+    cursor: pointer;
 
     font-family: "Saira Condensed", sans-serif; 
     font-size: 32px;
     font-weight: 300;
+}
+
+#botao_iniciar:hover {
+    border-color: #f770e2;
+    cursor: pointer;
+}
+#botao_iniciar:active{
+    border-color: #ffffff;
 }
 
 #file_input {
@@ -141,23 +156,35 @@
     padding: 15px 50px 15px 50px;
     margin: 5px;
 
+    border: solid 2px;
     border-radius: 50px;
+    transition: border-color 0.3s ease;
+
     height: 90px;
     background: linear-gradient(to bottom, #43b8dc, #ff1adc);
     color: white;
-    border: solid 0px transparent;
 
     pointer-events: all;
+    cursor: pointer;
 
     font-family: "Saira Condensed", sans-serif; 
     font-size: 32px;
     font-weight: 300;
 }
 
+#file_input::file-selector-button:hover {
+    border-color: #f770e2;
+    cursor: pointer;
+}
+
 .section_wavesignal {
-    display: block;
-    margin: 0px 50px 0px 50px;
-    background-color: #0b0c10;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    position: relative;
+
+    gap: 100px;
+    background-color: #1e2026;
 }
 
 #grafic_wave {
@@ -168,12 +195,49 @@
     height: 500px;
 }
 
-#grafic_wave img {
-    width: 100%;
-    height: auto;
+.faixas_audio {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+}
+
+.faixas_audio img {
+    width: 50%;
 }
 
 .texto_mensagem {
-    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
-    font-size: 32px;
+    font-family: "Saira Condensed", sans-serif; 
+    font-size: 20px;
+    font-weight: 300;
+    opacity: 50%;
+}
+
+.detail {
+    width: 100%; 
+    position: absolute; 
+    z-index: 0; 
+
+    top: 20px; 
+    height: 600px;
+
+    pointer-events: none;
+}
+
+.audio_play {
+    width: 50%;
+}
+
+footer {
+    font-family: "Saira Condensed", sans-serif; 
+    font-size: 20px;
+    font-weight: 300;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    text-align: center;
+    
+    background-color: #0b0c0e;
+    color: #ffffff;
 }

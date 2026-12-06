@@ -7,6 +7,7 @@ from . import grafico
 
 def home(request: HttpRequest):
     processado = False
+    error_received = False
 
     if request.method == "POST":
         arquivo = request.FILES.get("arquivo")
@@ -14,16 +15,19 @@ def home(request: HttpRequest):
         if arquivo is not None:
             nome = arquivo.name.lower()
 
-            if nome.endswith(".wav") or nome.endswith(".ogg") or nome.endswith(".mp3"):
+            if nome.endswith(".wav") or nome.endswith(".mp3"):
                 try:
                     grafico.processar_audio(arquivo)
                     processado = True
                 except Exception as erro:
                     messages.error(request, f"Erro ao processar o áudio: {erro}")
+                    error_received = True
             else:
                 messages.error(request, "Erro: Tipo de arquivo inválido")
+                error_received = True
         else:
             messages.error(request, "Erro: Nenhum arquivo selecionado")
+            error_received = True
 
     return render(request, "home.html", {
         "processado": processado,

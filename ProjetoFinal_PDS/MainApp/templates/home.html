@@ -27,47 +27,61 @@
             <div class="blur"></div>
 
             <form class="forms" method="post" enctype="multipart/form-data">  
-                {% csrf_token %}  
+                {% csrf_token %}   
                 <h2 class="titulo">Escolha sua música</h2>
+                {% if messages and error_received == true %}
+                    {% for message in messages %}
+                        <h3 class="texto_mensagem"> <i> &#x26A0 {{ message }} </i> </h3>  
+                    {% endfor %}
+                {% endif %}
                 <input id="file_input" type="file" accept=".mp3,.wav,.ogg" name="arquivo">
                 <button type="submit" id="botao_iniciar">Iniciar</button>
             </form>
             
             <div class="faixa">
-                <div class="animation_wavesignal">
+                <div style="gap: 8px" class="animation_wavesignal">
                     <img class="big_logo_2" src="{% static 'imgs/Logo_big.png' %}" alt="">
                     <img class="big_logo" src="{% static 'imgs/Logo_big.png' %}" alt="">    
                 </div>
             </div>
         </section>
 
+        
         <section class="section_wavesignal">
-            <div id="grafic_wave" style="flex-direction: column; height: auto; padding: 30px; gap: 20px;">
-                {% if messages %}
-                    {% for message in messages %}
-                        <p class="texto_mensagem"> <i> {{ message }} </i> </p>  
-                    {% endfor %}
-                {% endif %}
-
-                {% if processado %}
+            {% if processado %}
+            <img class="detail" src="{% static 'imgs/Logo_black.png' %}" alt="">    
+            <div style="background: black; position: relative; z-index: 1; margin-top: 300px;">
+                <div id="grafic_wave" style="flex-direction: column; height: auto; padding: 30px; gap: 20px;">
                     <h3 class="subtitulo">Sinal Original</h3>
-                    <img src="{% url 'img_original' %}?v={{ ts }}" alt="Gráfico Original">
-                    <img src="{% url 'espec_original' %}?v={{ ts }}" alt="Espectrograma Original">
-
+                    <div class="faixas_audio">
+                        <img class="grafico" src="{% url 'img_original' %}?v={{ ts }}" alt="Gráfico Original">
+                        <img class="espectrograma" src="{% url 'espec_original' %}?v={{ ts }}" alt="Espectrograma Original">
+                    </div>
+                    
                     <h3 class="subtitulo">Faixa Harmônica</h3>
-                    <audio controls src="{% url 'audio_harmonico' %}?v={{ ts }}"></audio>
-                    <img src="{% url 'img_harmonico' %}?v={{ ts }}" alt="Gráfico Harmônico">
-                    <img src="{% url 'espec_harmonico' %}?v={{ ts }}" alt="Espectrograma Harmônico">
-
+                    <div class="faixas_audio">
+                        <img class="grafico" src="{% url 'img_harmonico' %}?v={{ ts }}" alt="Gráfico Harmônico">
+                        <img class="espectrograma" src="{% url 'espec_harmonico' %}?v={{ ts }}" alt="Espectrograma Harmônico">
+                    </div>
+                    <audio class="audio_play" controls src="{% url 'audio_harmonico' %}?v={{ ts }}"></audio>
+                    
                     <h3 class="subtitulo">Faixa Percussiva</h3>
-                    <audio controls src="{% url 'audio_percussao' %}?v={{ ts }}"></audio>
-                    <img src="{% url 'img_percussao' %}?v={{ ts }}" alt="Gráfico Percussivo">
-                    <img src="{% url 'espec_percussao' %}?v={{ ts }}" alt="Espectrograma Percussivo">
-                {% endif %}
+                    <div class="faixas_audio">
+                        <img class="grafico"src="{% url 'img_percussao' %}?v={{ ts }}" alt="Gráfico Percussivo">
+                        <img class="espectrograma" src="{% url 'espec_percussao' %}?v={{ ts }}" alt="Espectrograma Percussivo">
+                    </div>
+                    <audio class="audio_play" controls src="{% url 'audio_percussao' %}?v={{ ts }}"></audio>
+                </div>
             </div>
+            {% endif %}
         </section>
+        
+        <footer>
+            <p> Projeto final de PDS <br> 2026.</p>
+        </footer>
     </main>
     <script>
+
         const form = document.querySelector(".forms");
         const botao = document.getElementById("botao_iniciar");
         form.addEventListener("submit", function () {
