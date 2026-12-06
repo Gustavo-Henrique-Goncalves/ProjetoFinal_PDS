@@ -62,3 +62,15 @@ def audio_harmonico(request):
 
 def audio_percussao(request):
     return servir_arquivo("percussao.wav", "audio/wav")
+
+
+def espec_original(request):
+    return servir_arquivo("espec_original.png", "image/png")
+
+
+def espec_harmonico(request):
+    return servir_arquivo("espec_harmonico.png", "image/png")
+
+
+def espec_percussao(request):
+    return servir_arquivo("espec_percussao.png", "image/png")

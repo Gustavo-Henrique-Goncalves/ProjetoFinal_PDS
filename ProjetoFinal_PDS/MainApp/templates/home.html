@@ -52,16 +52,28 @@
                 {% if processado %}
                     <h3 class="subtitulo">Sinal Original</h3>
                     <img src="{% url 'img_original' %}?v={{ ts }}" alt="Gráfico Original">
+                    <img src="{% url 'espec_original' %}?v={{ ts }}" alt="Espectrograma Original">
 
                     <h3 class="subtitulo">Faixa Harmônica</h3>
                     <audio controls src="{% url 'audio_harmonico' %}?v={{ ts }}"></audio>
                     <img src="{% url 'img_harmonico' %}?v={{ ts }}" alt="Gráfico Harmônico">
+                    <img src="{% url 'espec_harmonico' %}?v={{ ts }}" alt="Espectrograma Harmônico">
 
                     <h3 class="subtitulo">Faixa Percussiva</h3>
                     <audio controls src="{% url 'audio_percussao' %}?v={{ ts }}"></audio>
                     <img src="{% url 'img_percussao' %}?v={{ ts }}" alt="Gráfico Percussivo">
+                    <img src="{% url 'espec_percussao' %}?v={{ ts }}" alt="Espectrograma Percussivo">
                 {% endif %}
             </div>
         </section>
     </main>
+    <script>
+        const form = document.querySelector(".forms");
+        const botao = document.getElementById("botao_iniciar");
+        form.addEventListener("submit", function () {
+            botao.textContent = "Processando...";
+            botao.style.opacity = "0.7";
+            botao.style.pointerEvents = "none";
+        });
+    </script>
 {% endblock %}
