@@ -8,55 +8,69 @@
 {% block conteudo %}
 <main>
     <section class="section_Introduction">
-        <h1 class="titulo"> Integrantes </h1>
-        <div style="display: flex; flex-direction: row; margin-left: 50px; margin-right: 50px; gap: 20px;">
-            <div class="card"> 
-                <img src="{% static 'imgs/perfil_imgs/Gustavo1.jpg' %}" alt=""> 
-                <div style="display: flex; flex-direction: column;">
-                    <h2 class="subtitulo">Gustavo Henrique Gonçalves</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum aspernatur facere et quia beatae accusamus accusantium, laboriosam, 
-                        doloremque quaerat inventore voluptate nemo earum. Quisquam laboriosam, aut ratione autem labore blanditiis.
-                    </p>
-                </div>
+        
+        <div class="faixa">
+            <div style="gap: 8px" class="animation_wavesignal">
+                <img class="big_logo_2" src="{% static 'imgs/Logo_big.png' %}" alt="">
+                <img class="big_logo" src="{% static 'imgs/Logo_big.png' %}" alt="">    
             </div>
-            
-            <div class="card">
-                <div style="display: flex; flex-direction: column;">
-                    <h2 class="subtitulo">Gustavo Ferreira da Fonseca</h2>
-                    <p>
-                        Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum aspernatur facere et quia beatae accusamus accusantium, laboriosam, 
-                        doloremque quaerat inventore voluptate nemo earum. Quisquam laboriosam, aut ratione autem labore blanditiis.
-                    </p>
+        </div>
+
+        <div style="position: relative; z-index: 1; display:flex; justify-content: center; align-items: center;flex-direction: column;">
+            <h1 class="titulo"> Integrantes </h1>
+            <div class="cartas">
+                <div class="card"> 
+                    <img src="{% static 'imgs/perfil_imgs/Gustavo1.jpg' %}" alt=""> 
+                    <div style="display: flex; flex-direction: column;">
+                        <h2 class="subtitulo">Gustavo Henrique Gonçalves</h2>
+                        <p class="texto">
+                            Responsável pelo desenvolvimento da interface e pela experiência do usuário, 
+                            atuando na construção da estrutura visual e na organização das funcionalidades da aplicação. 
+                            Minha contribuição envolve conectar a interface ao funcionamento do sistema, 
+                            buscando tornar o processo de envio de arquivos e visualização das faixas separadas simples, intuitivo e acessível.
+                        </p>
+                    </div>
                 </div>
-                <img src="{% static 'imgs/perfil_imgs/Gustavo1.jpg' %}" alt="">
+                
+                <div class="card">
+                    <div style="display: flex; flex-direction: column;">
+                        <h2 class="subtitulo">Gustavo Ferreira da Fonseca</h2>
+                        <p class="texto">
+                            Responsável pelo desenvolvimento da lógica de processamento de áudio, 
+                            com foco na implementação dos métodos necessários para a separação dos componentes harmônicos e percussivos. 
+                            Sua atuação envolve o estudo e a aplicação de técnicas de Processamento Digital de Sinais, 
+                            especialmente a Transformada de Fourier de Tempo Curto (STFT) e o algoritmo HPSS.
+                        </p>
+                    </div>
+                    <img src="{% static 'imgs/perfil_imgs/Gustavo2.jpg' %}" alt="">
+                </div>
             </div>
         </div>
     </section>
-
-
-    <!--
-        <section class="section_wavesignal">
-            <div class="faixa">
-                <div style="gap: 8px" class="animation_wavesignal">
-                    <img class="big_logo_2" src="{% static 'imgs/Logo_big.png' %}" alt="">
-                    <img class="big_logo" src="{% static 'imgs/Logo_big.png' %}" alt="">    
-                </div>
-            </div>
-        </section>
-    -->
 
 
     <section class="section_Objective">
 
         <div class="blur"></div>
 
+
         <div class="text_objective">
-            <h2 class="titulo">Objetivos</h2>
-            <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Incidunt reiciendis ut unde eaque, 
-                expedita maiores similique tempore amet nostrum? Et sunt aperiam reprehenderit placeat minus natus illum molestias cumque molestiae.
-            </p>
+            <img src="{% static 'imgs/Logo.png' %}" alt="">
+            <div class="card">
+                <div style="display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 20px;">
+                    <h2 class="titulo">Objetivo</h2>
+                    <p class="texto">
+                        Este projeto tem como objetivo desenvolver uma aplicação capaz de separar os componentes harmônicos e percussivos de arquivos de áudio, 
+                        utilizando técnicas de Processamento Digital de Sinais.
+
+                        Por meio do algoritmo HPSS (Harmonic-Percussive Source Separation), buscamos explorar as características de cada componente no domínio do tempo e da frequência, 
+                        permitindo sua identificação e separação.
+
+                        Além de desenvolver uma ferramenta funcional e acessível, o projeto busca aplicar, na prática, os conhecimentos 
+                        adquiridos na disciplina de Processamento Digital de Sinais, aprofundando o estudo de técnicas de análise e processamento de áudio.
+                    </p>
+                </div>
+            </div>
         </div>
 
     </section>
